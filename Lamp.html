@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Gooseberry lamp</title><style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f3f0ea;color:#25221e}
+header{padding:12px 20px;background:#fff;border-bottom:1px solid #ddd6ca;display:flex;gap:12px;align-items:center;flex-wrap:wrap}h1{font-size:18px;margin:0 12px 0 0}
+main{display:grid;grid-template-columns:1fr 290px 1.3fr;gap:20px;padding:20px;max-width:1240px;margin:auto}@media(max-width:850px){main{grid-template-columns:1fr}}
+button,select{font:inherit;padding:8px 12px;border:1px solid #8a8174;border-radius:8px;background:#fff;color:inherit;cursor:pointer}button:hover{background:#f7efe0}
+section{background:#fff;border:1px solid #ddd6ca;border-radius:12px;padding:16px}h2{font-size:16px;margin:0 0 10px}
+#r{background:#ebe3d5}#b{width:120px;height:120px;border-radius:50%;margin:0 auto 10px;border:2px solid #9a917f;background:#cfc8ba}#b.g{background:#ffe9a6;box-shadow:0 0 40px #ffd75e}#b.k{animation:k 2.4s ease-in-out infinite}#b.n{border-style:dashed;background:none}@keyframes k{50%{opacity:.45}}
+#cap{text-align:center;min-height:48px}#r button{display:block;width:100%;margin-top:8px}
+#p{background:#26262b;border:0;border-radius:30px;padding:14px;height:470px}#s{background:#fdfcf9;border-radius:18px;height:100%;padding:14px;display:flex;flex-direction:column;gap:12px}#s .t{font-size:14px;display:flex;justify-content:space-between}#s input{width:100%}
+textarea{width:100%;font-family:inherit;font-size:14px;line-height:1.45;padding:8px}.m{font-size:14px;color:#5d564b;margin:10px 0}#q{font-size:18px;background:#fbf6ea;padding:10px;border-radius:8px}
+</style></head><body><header><h1>The Gooseberry lamp</h1><label>Place <select id="w"><option value="0">Soren's hall</option><option value="1">The desk in the office</option><option value="2">Teodora's kitchen</option></select></label><button id="z">Start this place again</button></header>
+<main><section id="r"><h2>The room</h2><div id="b"></div><div id="cap" aria-live="polite"></div><button id="r1"></button><button id="r2">Take the old bulb out, screw the new lamp in</button><button id="r3">Let a minute pass</button><p class="m">The clock on the phone moves only when you press something here or on the phone. Read as slowly as you like.</p></section>
+<section id="p"><div id="s"></div></section>
+<section><h2>The article, step by step</h2><div id="e"><p>One step on each line. You can change them.</p><textarea id="a" rows="11" aria-label="The steps of the article"></textarea><button id="go">Follow these steps</button></div><div id="f" hidden><p id="q"></p><p class="m">Do only what the step says. If you pressed something that it does not name, choose "I could not do it".</p><button id="y">I did it as it is written</button> <button id="n">I could not do it</button></div><p id="o"></p><h2>The record</h2><p class="m">It starts empty at each new try, and the page forgets everything when you close it. Keep your steps and your record in the logbook.</p><textarea id="l" rows="12" readonly aria-label="The record"></textarea><button id="cp">Copy the record</button></section></main>
+<script>
+const T=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("UhJHHH9sCAFSXl9GTairo7WAl4KVjO/q4fT/1sHUyy4pIDs+FQATAnEVY3YGV1lGSbCrrqWwg5udmI/q7eX3wtjc188pLCM2ARgDFgV0Fn55O1FaTUyzprGps4acmJvx+eDn7snMwtYhOSM2LAgLAhVgd2J1ZFM3LFRfpOO2oYLygY+O6ezi6s3I3sTNKCsrKQwHHAVhb2pzO31cTS9Z1uH1t/HJyJPYtKSt9rSXy4GNaWtiNXVNClhMTGY9ODoBDF5XKu3ps/TE34/a3Km78rWJgp3VlW0qeGxsBk9bQ2xrfHd8MQQWWu3p4ua9zdiS3aG1pfv+z8rTrJdjLXh6T1kQRFYsIjYpT0gmAg6k5/v+yNOO0s6svaL4voiJ1J1jbXVkMgVfX1U2JDZ4f0hLUC3o4q75/c7akcvXr6OxqMzJuYONJWB6fUlcD19OZDgmPAEDF1ter6qzzPfDjdjar7nwpLaMgpaJIWl8NmlMThJJKCggMHwXDx0UDKbk4LWAhZCV6q2p87WNjM+UiGhpMnBTB01aUy9qPzcoSE09D6Lg47ft0cXf1uGhofa0kJjSiWxmbXAyA35ZXR8oKCN7DggdB17p5fbpgcHBltSwuPK7j5/A16EvKjNrPRwNbxkMJnA7PwgcUxzu/eHys4aHkpuZqLv1tIKclNiRaS14ek9ZQxdHIDh9eE1ITT0U8Oj6/M6HwtTRs/Dxt7HGlJuOcCl/e3oFXFtVLy1hdHFESTsKoP7h4O6DxtDVz+a+o7KWipiSmiVjfSUDdQMWHyVpaHk7RT0CFffp+bjrzsiU16uuuKP+ioqV2mB8L2J1QQtFWCwrYHULCw8fWAvu6LT0zs2Q1cuprvOzksiMmZJoJzJtQUxLFVU3aj4tK0YMGh+i+vPl+9KMx9Kk6KGzqsSHk5RwJ2d7MgEGERpsMSQgOApJBB8bpeD6/cncj9nT5Kqm+ZSPi9WLYmZ9Nj9yRVEbLig9J34WBBoU5PuhtLGEif3JpanuobSGypCIjyZ+YHRQTBBYUGU1PC8TSB8eEurusvjOw47S2bfqpbC6xoyEiyJOf3htQE5WSDMxYXRxREk9CeXpruH0xorQyM/mrLq/woSRnJslbX06QEtMWUgqP3x7TEdMIR3zqtD8+4bMlNejpKD5/rKElpQhfGdzPVRDXVclZy8mNxBGUQwe9q3V987Gx5mekaS2+oCYn9aRa2R5agBBQUccOiUkKn8KDBkLrKu8t7zxzcOauKe6pP2Iip+JIG5gNWhLTxFUVjU5enlOSVI0Furj4P+B3MfTnbakvbTAkIaQjmYqZXB6BkFVVjJpOSRwR0BTWMzn+fO90MPXmbOrp7G5kcTRrJdjLXh6T1kQUFsxP3M4EwEIHgnh+bL20ofK1M6or6P2/buQ"),(x,i)=>x.charCodeAt(0)^(i*7+41&255))));
+const $=i=>document.getElementById(i);let v,L=[],A=[],j=-1,m=0,P=0;
+const h=t=>[t/3600|0,(t/60|0)%60,t%60].map(x=>String(x).padStart(2,"0")).join(":");
+const w=x=>{L.push(h(v[0])+"  "+x);$("l").value=L.join("\n");$("l").scrollTop=1e6};
+const go=(x,d)=>{w(x);v[0]+=d;m++};
+function R(){v=T.p[+$("w").value].slice();L=[];j=-1;m=0;P=0;$("e").hidden=false;$("f").hidden=true;$("o").textContent="";w("Place: "+$("w").selectedOptions[0].text);D()}
+const K=()=>!v[2]?0:!v[1]?1:v[0]-v[3]<T.n[0]?2:3;
+function S(){v[0]+=T.n[4];v[7]=K()==2?5:4;w("The phone shows: "+(v[7]==5?"Gooseberry lamp":T.s[0]))}
+function D(){const k=K();$("b").className=["n","","g k","g"][k];$("b").style.opacity=v[8]&&v[1]?v[9]/100:"";$("cap").textContent=v[8]&&k>1?T.c[4]:!v[2]&&!v[1]?T.c[5]:T.c[k];
+$("r1").textContent="Wall switch: "+(v[1]?"on":"off")+". Press it";$("r2").hidden=!!v[2];
+const s=$("s");s.innerHTML="";const t=(x,c)=>{const d=document.createElement("div");d.textContent=x;if(c)d.className=c;s.append(d);return d},b=(x,f)=>{const d=document.createElement("button");d.textContent=x;d.onclick=()=>{f();D()};s.append(d)};
+t("Clock "+h(v[0]).slice(0,5),"t");const g=v[7];
+if(g==0){t("Home screen");b("App store",()=>{go("Opened the app store",T.n[1]);v[7]=1});if(v[4])b("Gooseberry",O)}
+if(g==1){t("App store");t("Gooseberry. For your lamp.");v[4]?b("Open",O):b("Get",()=>{go("Got the app",T.n[2]);v[4]=1})}
+if(g==2){t("Welcome to Gooseberry");b("Make an account",()=>{go("Made an account",T.n[3]);v[5]=1;v[7]=3})}
+if(g==3){t("My lamps");t(v[8]?"":T.s[+$("w").value==2?2:1]);b("Add a lamp",()=>{go("Tapped Add a lamp",T.n[1]);v[6]?S():v[7]=6})}
+if(g==6){t("Gooseberry wants to find devices near you.");b("Allow",()=>{go("Tapped Allow",T.n[1]);v[6]=1;S()});b("Not now",()=>{go("Tapped Not now",T.n[1]);v[7]=3})}
+if(g==4){t(T.s[0]);t(T.s[3]);b("Look again",()=>{go("Tapped Look again",T.n[1]);S()})}
+if(g==5){t("Lamps near you");b("Gooseberry lamp",()=>{go("Tapped the lamp in the list",T.n[1]);v[7]=7})}
+if(g==7){t("Where is this lamp?");for(const x of["Hall","Kitchen","Bedroom","Desk"])b(x,()=>{go("Chose "+x,T.n[1]);v[8]=x;v[7]=8})}
+if(g==8){t(v[8]+" lamp");t("Brightness");const d=document.createElement("input");d.type="range";d.min=10;d.max=100;d.value=v[9];d.setAttribute("aria-label","Brightness");d.onchange=()=>{v[9]=+d.value;go("Moved the slider",T.n[1]);if(v[1]&&!P){P=1;w("The lamp follows the slider")}D()};s.append(d)}
+if(g)b("Back to the home screen",()=>{go("Went to the home screen",T.n[1]);v[7]=0})}
+function O(){go("Opened the app",T.n[1]);v[7]=v[8]?8:v[5]?3:2}
+$("r1").onclick=()=>{v[1]^=1;if(v[1])v[3]=v[0];go("Switched "+(v[1]?"on":"off")+" at the wall",T.n[1]);D()};
+$("r2").onclick=()=>{if(v[1])w("Not yet: switch off at the wall first");else{go("Took the old bulb out, screwed the new lamp in",60);v[2]=1}D()};
+$("r3").onclick=()=>{go("Let a minute pass",60);D()};
+function N(){$("q").textContent="Step "+(j+1)+" of "+A.length+". "+A[j];m=0}
+function X(c){$("f").hidden=true;$("e").hidden=false;const x="Steps done as written: "+c+" of "+A.length+". The lamp follows the phone: "+(P?"yes":"no")+".";w(x);$("o").textContent=x}
+$("go").onclick=()=>{const a=$("a").value.split("\n").map(x=>x.trim().replace(/^\d+[.)]\s*/,"")).filter(Boolean);if(!a.length)return;R();A=a;j=0;$("e").hidden=true;$("f").hidden=false;N()};
+$("y").onclick=()=>{w("Step "+(j+1)+": done as written"+(m?"":" (nothing was pressed)"));++j<A.length?N():X(j)};
+$("n").onclick=()=>{w("Step "+(j+1)+": could not be done");X(j)};
+$("cp").onclick=()=>{$("l").select();document.execCommand("copy");$("cp").textContent="Copied";setTimeout(()=>$("cp").textContent="Copy the record",1500)};
+$("w").onchange=$("z").onclick=R;$("a").value=T.a.join("\n");R();
+</script></body></html>
